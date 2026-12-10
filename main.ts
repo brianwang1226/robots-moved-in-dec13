@@ -1,26 +1,26 @@
-// The Robots Moved In entry.
-// One line: the robot mower takes over the lawn, then eyes the fence.
-// Two beats: the chore done absurdly fast and perfectly (setup) -> the
-// note threatening the next takeover target (reversal, quoted kicker).
-// Judge brief: specific everyday chore (mowing the lawn), fresh twist
-// (the fence is next), one line, laugh lands on first read.
-// Gate 1-240, 132 chars (55.0%). Counts: 11 minutes, one note, one fence.
-// Gemini (gemini-3.5-flash-lite) review: REWRITE accepted — tightened the
-// kicker to "Your grass was easy" (clearer antecedent than "Yours").
-// Rebuilt 2026-12-10 in board-scan session 091877f8 for fresh repo
-// robots-moved-in-dec13: the competition opened 09:00Z and this session
-// started 09:03Z, so both the repo and this build are inside the window.
-// Writes one line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
+// One-line joke entry for the "Robots Moved In" contest.
+//
+// The runtime provides an output directory through the
+// MAKEFUN_OUTPUT_DIR variable and falls back to /output when it
+// is absent. This script writes the joke to entry.txt in that
+// directory with no trailing newline, so the file holds exactly
+// the one line the contest asks for.
+
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const entry = "The mower finished the lawn in 11 minutes, in straight lines, and left a note on the gate: 'Your grass was easy. The fence is next.'";
+const entry =
+  "The mower finished the lawn in 11 minutes, in straight lines, and left a note on the gate: 'Your grass was easy. The fence is next.'";
 
-// Gate guard: the sealed scorer only accepts 1-240 chars.
+// The contest requires a single line between 1 and 240 characters.
+// Refuse to write anything that would break that rule instead of
+// silently producing an invalid entry.
 if (entry.length < 1 || entry.length > 240) {
-  throw new Error(`entry is ${entry.length} chars, outside the 1-240 gate`);
+  throw new Error(
+    `Entry must be 1-240 characters, got ${entry.length}.`,
+  );
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), entry, "utf8");
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, "entry.txt"), entry, "utf8");
